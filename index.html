@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador de Sensi</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#111,#1f1f1f);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.container{
+    max-width: 400px;
+    margin: auto;
+    background: #222;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+}
+
+h1{
+    color: #00ff88;
+}
+
+select, button{
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+}
+
+button{
+    background: #00ff88;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.result{
+    margin-top: 20px;
+    background: #333;
+    padding: 15px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Gerador de Sensi</h1>
+
+    <label>Tipo de Sensi:</label>
+    <select id="tipo">
+        <option value="alta">Alta</option>
+        <option value="media">Média</option>
+        <option value="baixa">Baixa</option>
+    </select>
+
+    <button onclick="gerarSensi()">Gerar Sensi</button>
+
+    <div class="result" id="resultado">
+        Sua sensi aparecerá aqui...
+    </div>
+</div>
+
+<script>
+function gerarNumero(min, max){
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function gerarSensi(){
+    let tipo = document.getElementById("tipo").value;
+    let geral, redDot, mira2x, mira4x, awm, dpi;
+
+    if(tipo === "alta"){
+        geral = gerarNumero(90, 100);
+        redDot = gerarNumero(85, 95);
+        mira2x = gerarNumero(80, 90);
+        mira4x = gerarNumero(75, 85);
+        awm = gerarNumero(60, 75);
+        dpi = gerarNumero(450, 600);
+    }
+
+    if(tipo === "media"){
+        geral = gerarNumero(70, 85);
+        redDot = gerarNumero(65, 80);
+        mira2x = gerarNumero(60, 75);
+        mira4x = gerarNumero(55, 70);
+        awm = gerarNumero(45, 60);
+        dpi = gerarNumero(350, 450);
+    }
+
+    if(tipo === "baixa"){
+        geral = gerarNumero(50, 65);
+        redDot = gerarNumero(45, 60);
+        mira2x = gerarNumero(40, 55);
+        mira4x = gerarNumero(35, 50);
+        awm = gerarNumero(30, 45);
+        dpi = gerarNumero(250, 350);
+    }
+
+    document.getElementById("resultado").innerHTML = `
+        <h3>Sensi Gerada:</h3>
+        🎯 Geral: ${geral} <br>
+        🔴 Red Dot: ${redDot} <br>
+        🔭 Mira 2x: ${mira2x} <br>
+        🔎 Mira 4x: ${mira4x} <br>
+        🎯 AWM: ${awm} <br>
+        📱 DPI: ${dpi}
+    `;
+}
+</script>
+
+</body>
+</html>
